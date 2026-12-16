@@ -9,7 +9,10 @@ spring:
   # All connection settings come from environment variables.
   # Never commit real credentials here -- set DB_PASSWORD in your shell, .env file or host dashboard.
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:job_portal_user_db}
+    # Set DB_URL for hosted databases that need extra options, e.g. Neon:
+    #   jdbc:postgresql://<host>/<db>?sslmode=require
+    # Otherwise the URL is built from DB_HOST / DB_PORT / DB_NAME.
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:job_portal_user_db}}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
