@@ -1,0 +1,40 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# In the Render dashboard: New > Blueprint > pick this GitHub repo. Render creates both resources.
+databases:
+  - name: hirezy-userdb
+    databaseName: job_portal_user_db
+    user: hirezy
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: hirezy-user-service
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: ./job-portal-system
+    dockerfilePath: ./job-portal-system/Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: hirezy-userdb
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: hirezy-userdb
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: hirezy-userdb
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: hirezy-userdb
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: hirezy-userdb
+          property: password

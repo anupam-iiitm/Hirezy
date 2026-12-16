@@ -1,0 +1,42 @@
+# Local hosting: user-service + PostgreSQL
+#   1. copy .env.example to .env and set DB_PASSWORD
+#   2. docker compose up -d --build
+#   3. open http://localhost:5001/
+services:
+  userdb:
+    image: postgres:17-alpine
+    container_name: hirezy-userdb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_DB: ${DB_NAME:-job_portal_user_db}
+    volumes:
+      - userdb-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_NAME:-job_portal_user_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  user-service:
+    build: .
+    image: hirezy/job-portal-user-services:latest
+    container_name: hirezy-user-service
+    restart: unless-stopped
+    depends_on:
+      userdb:
+        condition: service_healthy
+    environment:
+      PORT: 5001
+      DB_HOST: userdb
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-job_portal_user_db}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5001:5001"
+    mem_limit: 512m
+
+volumes:
+  userdb-data:

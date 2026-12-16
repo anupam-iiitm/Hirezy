@@ -1,0 +1,17 @@
+# Build output
+target/
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# JVM crash / replay logs
+hs_err_pid*.log
+replay_pid*.log
+*.log
+
+# Secrets
+.env
+!.env.example
+
+# IDE
+.idea/
+*.iml

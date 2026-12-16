@@ -1,0 +1,9 @@
+**/target
+**/*.log
+**/.idea
+**/.vscode
+**/.env
+**/HELP.md
+**/mvnw
+**/mvnw.cmd
+**/.mvn
